@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, indexifembedded">
+  <title>Comments</title>
+  <base target="_blank">
+  <script>
+    if (window.location.search === '?selfClose') {
+      window.close();
+    }
+    (function () {
+      try {
+        var parsed = JSON.parse(window.name);
+        var root = document.documentElement;
+        if (parsed && parsed.__colors__) {
+          for (var key in parsed.__colors__) {
+            if (Object.prototype.hasOwnProperty.call(parsed.__colors__, key) && key.indexOf('--') === 0) {
+              root.style.setProperty(key, parsed.__colors__[key]);
+            }
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body style="margin:0;padding:0;background:transparent;">
+
+<div id="remark42"></div>
+
+<script>
+  window.remark_config = window.location.search.length < 2 ? {} :
+    window.location.search.substring(1).split('&').reduce(function (cfg, part) {
+      var kv = part.split('=');
+      cfg[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || '');
+      return cfg;
+    }, {});
+
+  window.remark_config.host = location.origin + location.pathname.replace(/\/[^/]*$/, '').replace(/\/web$/, '');
+  window.parent.postMessage({ inited: true }, '*');
+</script>
+
+<script src="/web/remark.js"></script>
+</body>
+</html>

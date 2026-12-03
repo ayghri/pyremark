@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Blog - The Future of Web Development</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">MyBlog</div>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Articles</a></li>
+                <li><a href="#">About</a></li>
+            </ul>
+            <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+                <span class="sun">&#9728;</span>
+                <span class="moon">&#9790;</span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <article>
+            <h1>The Future of Web Development</h1>
+            <div class="meta">
+                <span class="author">By Jane Developer</span>
+                <span class="date">December 31, 2024</span>
+            </div>
+
+            <div class="content">
+                <p>
+                    The landscape of web development is constantly evolving. From the early days of
+                    static HTML pages to today's complex single-page applications, we've come a long way.
+                </p>
+
+                <h2>Key Trends to Watch</h2>
+                <p>
+                    As we look ahead, several trends are shaping the future of how we build for the web:
+                </p>
+
+                <ul>
+                    <li><strong>AI-Assisted Development</strong> - Tools that help write, review, and optimize code</li>
+                    <li><strong>Edge Computing</strong> - Moving processing closer to users for faster experiences</li>
+                    <li><strong>WebAssembly</strong> - Running high-performance code in the browser</li>
+                </ul>
+
+                <p>
+                    What do you think about the future of web development? Share your thoughts below!
+                </p>
+            </div>
+        </article>
+
+        <!-- PyRemark42 Comments — exact Remark42 embedding pattern -->
+        <section class="comments-wrapper">
+            <div id="remark42"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 MyBlog. Powered by PyRemark42.</p>
+    </footer>
+
+    <script>
+        var currentTheme = localStorage.getItem('pyremark42-theme') || 'light';
+        if (currentTheme === 'dark') {
+            document.body.classList.add('dark');
+        }
+
+        var remark_config = {
+            host:    'http://localhost:8000',
+            site_id: '1yHXKTOR3qdS63PMRFnq9-sDjdqxajmQxTygAjaDkak',
+            url:     window.location.href,
+            theme:   currentTheme,
+        };
+    </script>
+    <script src="http://localhost:8000/web/embed.js" async></script>
+
+    <script>
+        function toggleTheme() {
+            var isDark = document.body.classList.toggle('dark');
+            var newTheme = isDark ? 'dark' : 'light';
+            localStorage.setItem('pyremark42-theme', newTheme);
+            currentTheme = newTheme;
+
+            if (window.REMARK42 && window.REMARK42.changeTheme) {
+                window.REMARK42.changeTheme(newTheme);
+            }
+        }
+    </script>
+</body>
+</html>

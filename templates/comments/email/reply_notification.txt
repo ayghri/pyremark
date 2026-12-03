@@ -1,0 +1,14 @@
+Hi {{ recipient_name }},
+
+{{ replier_name }} replied to your comment on "{{ page_title }}":
+
+Your comment:
+"{{ original_comment }}..."
+
+Their reply:
+"{{ reply_content }}"
+
+View the conversation: {{ page_url }}
+
+---
+You're receiving this because you opted in to reply notifications.

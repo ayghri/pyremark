@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyRemark42 Demo - Comment System</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+            color: #333;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark { background: #1a1a2e; color: #eee; }
+        .article, .comments-section {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark .article,
+        body.dark .comments-section { background: #16213e; color: #eee; }
+        h1 { color: #2c3e50; margin-top: 0; }
+        body.dark h1 { color: #eee; }
+        .meta { color: #7f8c8d; font-size: 14px; margin-bottom: 20px; }
+        .content { line-height: 1.6; }
+        .content p { margin-bottom: 1em; }
+        .comments-section h2 {
+            margin-top: 0;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        body.dark .comments-section h2 { color: #eee; }
+        .admin-link {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .admin-link:hover { background: #2980b9; }
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 130px;
+            background: #2c3e50;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .theme-toggle:hover { background: #34495e; }
+    </style>
+</head>
+<body>
+    <a href="/admin/" class="admin-link">Admin Panel</a>
+    <button class="theme-toggle" onclick="toggleTheme()">Toggle Theme</button>
+
+    <article class="article">
+        <h1>Welcome to PyRemark42 Demo</h1>
+        <div class="meta">Posted by Admin</div>
+        <div class="content">
+            <p>
+                This is a demonstration of <strong>PyRemark42</strong>, a Django-based implementation
+                of Remark42 with full Remark42 REST API and auth contract compatibility.
+            </p>
+            <p><strong>Features:</strong></p>
+            <ul>
+                <li>Markdown formatting, syntax highlighting, HTML sanitization &amp; live preview</li>
+                <li>Multi-level nested comment trees with sorting (time, active, score, controversy)</li>
+                <li>Per-user &amp; IP-aware voting with score thresholds and controversy scoring</li>
+                <li>Edit window &amp; restricted words filtering</li>
+                <li>Anonymous, email token, and social OAuth authentication</li>
+                <li>Compatible with Remark42's own embed &amp; frontend bundle at <code>/web/</code></li>
+            </ul>
+            <p>Try leaving a comment below!</p>
+        </div>
+    </article>
+
+    <section class="comments-section">
+        <h2>Comments</h2>
+        <div id="remark42"></div>
+    </section>
+
+    <script>
+        var currentTheme = localStorage.getItem('pyremark42-theme') || 'light';
+        if (currentTheme === 'dark') {
+            document.body.classList.add('dark');
+        }
+
+        var remark_config = {
+            host:    window.location.origin,
+            site_id: '{{ site_id }}',
+            url:     window.location.href,
+            theme:   currentTheme,
+        };
+    </script>
+    <script src="/web/embed.js" async></script>
+
+    <script>
+        function toggleTheme() {
+            var isDark = document.body.classList.toggle('dark');
+            var newTheme = isDark ? 'dark' : 'light';
+            currentTheme = newTheme;
+            localStorage.setItem('pyremark42-theme', newTheme);
+
+            if (window.REMARK42 && window.REMARK42.changeTheme) {
+                window.REMARK42.changeTheme(newTheme);
+            }
+        }
+    </script>
+</body>
+</html>
